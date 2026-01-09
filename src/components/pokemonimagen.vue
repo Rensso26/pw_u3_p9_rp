@@ -1,0 +1,40 @@
+<template>
+  <div class="pokemon-container">
+    <img :src="srcImagen" alt="no se puede renderizar" />
+  </div>
+</template>
+
+<script>
+import consumirAPIfachada from "../clients/PokemonClient.js";
+export default {
+   beforeUnmount() {
+    console.log("beforeUnmount: justo antes de que el componente se destruya.");
+  },
+  unmounted() {
+    console.log("unmounted: ya fue removido del DOM y destruido.");
+  },
+  props: {
+    pokemonId: {
+      type: Number,
+      required: true,
+    },
+  },
+  computed: {
+    srcImagen() {
+      return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/${this.pokemonId}.svg`;
+    },
+  },
+};
+</script>
+
+<style scoped>
+img {
+  position: relative;
+  height: 200px;
+  left: 0%;
+}
+
+.pokemon-container {
+  height: 200px;
+}
+</style>

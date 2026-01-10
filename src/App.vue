@@ -3,14 +3,29 @@
     <nav>
       <router-link to="/">Home</router-link> |
       <router-link to="/about">About</router-link> |
-      <router-link to="/hola">Hola</router-link> |
+      <router-link :to="`/hola/${idEstudiante}`">Hola</router-link> |
       <router-link to="/pregunta">Pregunta</router-link> |
       <router-link to="/pokemon">Pokemon</router-link>
     </nav>
+    <input v-model="idEstudiante" type="text" />
     <router-view />
   </div>
 </template>
-
+<script>
+export default {
+  data() {
+    return {
+      idEstudiante: null,
+    };
+  },
+  methods: {
+    mostrar() {
+      this.idEstudiante = this.$route.params.id;
+      console.log(this.idEstudiante);
+    },
+  },
+};
+</script>
 <style scoped>
 #app,
 .container {
